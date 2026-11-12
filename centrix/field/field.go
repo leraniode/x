@@ -148,7 +148,7 @@ func Propagate(f SignalField) SignalField {
 				continue // no alignment — no energy transfer
 			}
 			for feat, w := range src.Vector {
-				out.Signals[i].Vector[feat] += f.Alpha * sim * w
+				out.Signals[i].Vector[feat] += float64(f.Alpha * sim * w) // explicit rounding: no fused multiply-add
 			}
 		}
 		// Remove zeros introduced by negative summation (Invariant 3).

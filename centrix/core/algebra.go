@@ -60,7 +60,7 @@ func Dot(a, b SparseVector) float64 {
 	var sum float64
 	for _, f := range sortedFeatures(a, &buf) {
 		if wb, ok := b[f]; ok {
-			sum += a[f] * wb
+			sum += float64(a[f] * wb) // explicit rounding: no fused multiply-add
 		}
 	}
 	return sum
@@ -193,7 +193,7 @@ func l2norm(v SparseVector) float64 {
 	var sum float64
 	for _, f := range sortedFeatures(v, &buf) {
 		w := v[f]
-		sum += w * w
+		sum += float64(w * w) // explicit rounding: no fused multiply-add
 	}
 	return math.Sqrt(sum)
 }

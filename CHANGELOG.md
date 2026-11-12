@@ -45,6 +45,14 @@ could differ in their last bits between calls (observed: `Cosine` returning
 `0.9999999999999996` and `1` for the same pair). They now sum in ascending
 `FeatureIndex` order. `Dot(a, b)` and `Dot(b, a)` are now bit-identical.
 
+No fused multiply-add. On arm64, ppc64le and s390x Go may fuse `a*b + c` into one
+instruction with a single rounding, which changes the last bits of the result, so
+the same input could differ between CPUs. Every product that feeds a sum is now
+rounded explicitly (`sum += float64(a * b)`) in `Dot`, the L2 norm, `Compose`,
+`Generate`, `Propagate` and the confidence update, and `field.Propagate`.
+`scripts/check-no-fma.sh` fails if any fused instruction reappears. Results are
+now identical across architectures, not only across runs.
+
 Cost: roughly 1.7x slower `Dot` at k=10 (≈140 ns → ≈245 ns on the development
 machine), growing with k, until vectors move to a sorted representation.
 

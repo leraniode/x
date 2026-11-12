@@ -110,7 +110,8 @@ func Compose(a, b Signal, mode ComposeMode, node string) Signal {
 			composedConf = b.Confidence
 		}
 	default: // Independent
-		composedConf = 1 - (1-a.Confidence)*(1-b.Confidence)
+		miss := float64((1 - a.Confidence) * (1 - b.Confidence)) // explicit rounding: no fused multiply-add
+		composedConf = 1 - miss
 	}
 	composedConf = clampUnit(composedConf)
 
@@ -225,7 +226,7 @@ func Propagate(s Signal, proto Prototype, α float64, node string) Signal {
 	out := s.Vector.Clone()
 	if similarity > 0 {
 		for f, pw := range proto.Vector {
-			out[f] += α * similarity * pw
+			out[f] += float64(α * similarity * pw) // explicit rounding: no fused multiply-add
 		}
 		// Remove any features that decayed to zero via negative summation.
 		for f, w := range out {
@@ -272,7 +273,7 @@ func updateConfidence(confidenceOld, matchScore, protoWeight float64, node strin
 	if vectorLen == 0 || node == "" || matchScore <= minMatchScore || protoWeight <= minProtoWeight {
 		return confidenceOld
 	}
-	target := matchScore * protoWeight
-	updated := confidenceOld + αConf*(target-confidenceOld)
+	target := float64(matchScore * protoWeight) // explicit rounding: no fused multiply-add
+	updated := confidenceOld + float64(αConf*(target-confidenceOld)) // explicit rounding: no fused multiply-add
 	return clampUnit(updated)
 }
