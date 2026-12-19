@@ -273,7 +273,7 @@ func updateConfidence(confidenceOld, matchScore, protoWeight float64, node strin
 	if vectorLen == 0 || node == "" || matchScore <= minMatchScore || protoWeight <= minProtoWeight {
 		return confidenceOld
 	}
-	target := float64(matchScore * protoWeight) // explicit rounding: no fused multiply-add
+	target := float64(matchScore * protoWeight)                      // explicit rounding: no fused multiply-add
 	updated := confidenceOld + float64(αConf*(target-confidenceOld)) // explicit rounding: no fused multiply-add
 	return clampUnit(updated)
 }
