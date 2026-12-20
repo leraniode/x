@@ -39,6 +39,10 @@ jobs:
         working-directory: centrix
         run: go test ./... -race -count=1 -timeout=120s
 
+      - name: No fused multiply-add
+        working-directory: centrix
+        run: sh scripts/check-no-fma.sh
+
       - name: Benchmark (smoke)
         working-directory: centrix
         run: go test ./core/... -bench=. -benchtime=100ms -run='^$'

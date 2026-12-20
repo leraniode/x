@@ -12,7 +12,25 @@ graduates to its own repository.
 
 ## centrix
 
-### [0.2.0]
+### [0.1.3] — Unreleased
+
+#### Fixed
+
+**`core`, `field` — results no longer depend on the CPU**
+
+No fused multiply-add. On arm64, ppc64le, s390x, riscv64 and loong64 Go may fuse `a*b + c`
+into one instruction with a single rounding, which changes the last bits of the result, so
+the same input could differ between CPUs. Every product that feeds a sum is now
+rounded explicitly (`sum += float64(a * b)`) in `Dot`, the L2 norm, `Compose`,
+`Generate`, `Propagate` and the confidence update, and `field.Propagate`.
+`scripts/check-no-fma.sh`, run in CI, fails if any fused instruction reappears
+on those five architectures. Results are now identical across architectures,
+not only across runs.
+
+Results can differ from v0.1.2 in the last bits on those five architectures.
+On amd64, 386, arm and the MIPS targets they are unchanged.
+
+### [0.1.2] — 2026-11-09
 
 #### Added
 
@@ -45,16 +63,15 @@ could differ in their last bits between calls (observed: `Cosine` returning
 `0.9999999999999996` and `1` for the same pair). They now sum in ascending
 `FeatureIndex` order. `Dot(a, b)` and `Dot(b, a)` are now bit-identical.
 
-No fused multiply-add. On arm64, ppc64le and s390x Go may fuse `a*b + c` into one
-instruction with a single rounding, which changes the last bits of the result, so
-the same input could differ between CPUs. Every product that feeds a sum is now
-rounded explicitly (`sum += float64(a * b)`) in `Dot`, the L2 norm, `Compose`,
-`Generate`, `Propagate` and the confidence update, and `field.Propagate`.
-`scripts/check-no-fma.sh` fails if any fused instruction reappears. Results are
-now identical across architectures, not only across runs.
-
 Cost: roughly 1.7x slower `Dot` at k=10 (≈140 ns → ≈245 ns on the development
 machine), growing with k, until vectors move to a sorted representation.
+
+### [0.1.1] — 2026-07-16
+
+#### Changed
+
+- Module path is now `github.com/leraniode/x/centrix` (was
+  `github.com/leraniode/xgo/centrix`). Update import paths; no API changes.
 
 ### [0.1.0] — 2026-07-14
 
