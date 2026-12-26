@@ -4,7 +4,11 @@
 
 # X
 
-[![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+[![written in Go](https://raw.githubusercontent.com/leraniode/metabox/main/badges/go.svg)](#go-packages)
+[![license MIT](https://raw.githubusercontent.com/leraniode/metabox/main/badges/license-mit.svg)](./LICENSE)
+[![see the changelog](https://raw.githubusercontent.com/leraniode/metabox/main/badges/changelog.svg)](./CHANGELOG.md)
+[![how to contribute](https://raw.githubusercontent.com/leraniode/metabox/main/badges/contribute.svg)](#contributing)
+
 [![CI](https://github.com/leraniode/x/actions/workflows/ci.yml/badge.svg)](https://github.com/leraniode/x/actions/workflows/ci.yml)
 
 > Low coded and experimental packages for the Leraniode ecosystem 🪛.
@@ -45,9 +49,7 @@ If you feel the zeal to hop into leraniode's experimental side, You can open Iss
 
 ---
 
-<p align="left">
-Experimental Leraniode · Part of Leraniode
-</p>
+[![part of leraniode](https://raw.githubusercontent.com/leraniode/metabox/main/badges/part-of-leraniode.svg)](https://github.com/leraniode)
 
 <p align="center">
     <a href="https://github.com/leraniode">
