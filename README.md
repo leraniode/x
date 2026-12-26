@@ -1,6 +1,5 @@
 # X
 
-[![part of leraniode](https://raw.githubusercontent.com/leraniode/.github/main/assets/badges/partofleraniode.svg)](https://github.com/leraniode)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![CI](https://github.com/leraniode/x/actions/workflows/ci.yml/badge.svg)](https://github.com/leraniode/x/actions/workflows/ci.yml)
 
@@ -46,10 +45,8 @@ If you feel the zeal to hop into leraniode's experimental side, You can open Iss
 Experimental Leraniode · Part of Leraniode
 </p>
 
-<img
-  align="left"
-  src="https://raw.githubusercontent.com/leraniode/.github/main/assets/footer.png"
-  alt="Leraniode"
-  width="400"
-  style="border-radius: 15px;"
-/>
+<p align="center">
+    <a href="https://github.com/leraniode">
+        <img src="https://raw.githubusercontent.com/leraniode/metabox/main/readme/leraniode-footer-3200x560.png" width="1024" alt="Leraniode, deliberate edge of software" />
+    </a>
+</p>
