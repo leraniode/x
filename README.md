@@ -1,3 +1,7 @@
+<p align="center">
+    <img src="https://raw.githubusercontent.com/leraniode/metabox/main/x/png/x-readme-header-3200x800.png" width="1024" alt="x, by Leraniode" />
+</p>
+
 # X
 
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
