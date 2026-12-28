@@ -1,5 +1,5 @@
 <p align="center">
-    <img src="https://raw.githubusercontent.com/leraniode/metabox/main/x/png/x-readme-header-3200x800.png" width="1024" alt="x, by Leraniode" />
+    <img src="https://raw.githubusercontent.com/leraniode/metabox/main/x/png/x-readme-header-3200x1280.png" width="1024" alt="x, by Leraniode" />
 </p>
 
 # X
