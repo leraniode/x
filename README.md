@@ -9,7 +9,7 @@
 [![see the changelog](https://raw.githubusercontent.com/leraniode/metabox/main/badges/changelog.svg)](./CHANGELOG.md)
 [![how to contribute](https://raw.githubusercontent.com/leraniode/metabox/main/badges/contribute.svg)](#contributing)
 
-[![CI](https://github.com/leraniode/x/actions/workflows/ci.yml/badge.svg)](https://github.com/leraniode/x/actions/workflows/ci.yml)
+[![tests](https://raw.githubusercontent.com/leraniode/x/live/tests.svg)](https://github.com/leraniode/x/actions/workflows/ci.yml)
 
 > Low coded and experimental packages for the Leraniode ecosystem 🪛.
 
