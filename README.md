@@ -11,9 +11,9 @@
 
 [![tests](https://raw.githubusercontent.com/leraniode/x/live/tests.svg)](https://github.com/leraniode/x/actions/workflows/ci.yml)
 
-> Low coded and experimental packages for the Leraniode ecosystem 🪛.
+> Shared and experimental packages for Leraniode's tools.
 
-Packages here are pre-stable. APIs may break between commits.
+They work, and they can change between commits.
 
 ---
 
@@ -44,8 +44,7 @@ go work use ./wtone
 
 ## Contributing
 
-Experimental packages are maintained by [DominionDev](https://github.com/dominionthedev).
-If you feel the zeal to hop into leraniode's experimental side, You can open Issues and PRs
+Issues and pull requests are welcome. Say what happened, what you expected, and which package it was.
 
 ---
 
